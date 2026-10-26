@@ -1,0 +1,161 @@
+{
+  "@@locale": "en",
+  "appName": "Velin",
+  "headline": "Every detail.\nSimply captured.",
+  "intro": "Scan one or more pages, refine them and save them as a PDF. Everything stays on this device until you export it.",
+  "scan": "Scan a document",
+  "importImage": "Import images",
+  "capture": "Capture page",
+  "camera": "Camera",
+  "close": "Close",
+  "retry": "Try again",
+  "processing": "Preparing your page…",
+  "detecting": "Finding the document…",
+  "rendering": "Refining the image…",
+  "importing": "Importing your image…",
+  "capturing": "Capturing your page…",
+  "frameDocument": "Frame the whole document",
+  "documentFound": "Document found · tap to capture",
+  "checkEdges": "Check the edges before continuing",
+  "edges": "Adjust edges",
+  "apply": "Apply",
+  "reset": "Reset",
+  "rotate": "Rotate clockwise",
+  "original": "Original",
+  "natural": "Natural color",
+  "clean": "Clean document",
+  "grayscale": "Grayscale",
+  "blackAndWhite": "Black and white",
+  "compare": "Compare original",
+  "processed": "Processed",
+  "shadows": "Shadow reduction",
+  "torch": "Torch",
+  "appearance": "Appearance",
+  "systemTheme": "System appearance",
+  "lightTheme": "Light",
+  "darkTheme": "Dark",
+  "language": "Language",
+  "licenses": "Licenses",
+  "prototypeNotice": "Technical preview: automatic edge detection still needs your review.",
+  "permissionDenied": "Camera access is disabled. Allow access in your device settings or import an image.",
+  "permissionRestricted": "Camera access is restricted on this device. You can still import an image.",
+  "cameraUnavailable": "The camera is unavailable. Close other camera apps and try again.",
+  "invalidImage": "This image cannot be opened. Select a JPEG, PNG or HEIC within the supported limits.",
+  "invalidGeometry": "These edges do not form a valid document. Adjust the corners and try again.",
+  "insufficientSpace": "There is not enough storage. Free up space and try again.",
+  "resourceLimit": "This operation exceeds the available resources. Try a smaller image.",
+  "interrupted": "The operation was interrupted. Your existing originals were kept.",
+  "cancelled": "Operation cancelled.",
+  "unsupported": "This feature is unavailable on this device.",
+  "storage": "The image could not be saved. Check available storage and try again.",
+  "processingError": "The image could not be processed. Try again or adjust the edges.",
+  "cornerTopLeft": "Top left corner",
+  "cornerTopRight": "Top right corner",
+  "cornerBottomRight": "Bottom right corner",
+  "cornerBottomLeft": "Bottom left corner",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "moveLeft": "Move left",
+  "moveRight": "Move right",
+  "loading": "Opening your document…",
+  "pageCount": "{count, plural, =1{1 page} other{{count} pages}}",
+  "pageOf": "Page {index} of {total}",
+  "done": "Done",
+  "edgesShort": "Edges",
+  "rotateShort": "Rotate",
+  "style": "Style",
+  "compareShort": "Compare",
+  "deletePage": "Delete page",
+  "deleteShort": "Delete",
+  "pageDeleted": "Page deleted",
+  "undo": "Undo",
+  "addPage": "Add page",
+  "scanPages": "Scan pages",
+  "applyToAll": "Apply to all pages",
+  "edgesCorrect": "Edges are correct",
+  "pageFailed": "This page could not be processed.",
+  "export": "Export PDF",
+  "fileName": "File name",
+  "paper": "Page size",
+  "paperDocument": "Fit document",
+  "paperA4": "A4",
+  "paperLetter": "Letter",
+  "quality": "Quality",
+  "qualityCompact": "Compact",
+  "qualityBalanced": "Balanced",
+  "qualityHigh": "High",
+  "save": "Save",
+  "share": "Share",
+  "cancel": "Cancel",
+  "exportingPage": "Preparing page {done} of {total}…",
+  "writingPdf": "Writing the PDF…",
+  "savedPdf": "PDF saved",
+  "unreviewed": "{count, plural, =1{1 page has edges you have not checked.} other{{count} pages have edges you have not checked.}}",
+  "review": "Review",
+  "finishTitle": "Start a new document?",
+  "finishBody": "Velin does not keep a library. Starting over deletes these pages from the app; the PDF you exported is not affected.",
+  "keepEditing": "Keep editing",
+  "newDocument": "New document",
+  "discardTitle": "Discard this document?",
+  "discardBody": "{count, plural, =1{The page will be deleted from this device.} other{All {count} pages will be deleted from this device.}}",
+  "discard": "Discard",
+  "defaultTitle": "Scan {date}",
+  "pageLimit": "A document can contain up to 100 pages.",
+  "settings": "Settings",
+  "@pageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@pageOf": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@exportingPage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@unreviewed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@discardBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@defaultTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pageNumber": "Page {number}",
+  "@pageNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
+}
