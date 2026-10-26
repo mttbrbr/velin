@@ -1,0 +1,3 @@
+# Optional offline dataset harness only; never bundled with the mobile app.
+# Pillow 13.0.0, MIT-CMU license (verified installed package metadata).
+Pillow==13.0.0
