@@ -1,0 +1,159 @@
+# Velin — implementation handoff for Claude Code
+
+Snapshot: 2026-10-26. Read AGENTS.md, README.md, docs/architecture.md and
+docs/status.md before changing behavior. The project plan and implementation
+are already authorized. This handoff records existing evidence; it does not
+replace the acceptance gates or establish new hardware claims.
+
+## Update 2026-10-26: multipage flow
+
+The single-page proof was replaced by a multipage scan -> edit -> PDF ->
+save/share flow with one recoverable draft and no library (docs/adr/0002).
+docs/status.md is the authoritative list of what is implemented, verified
+and unverified. Sections below describe the earlier snapshot.
+
+## Current scope
+
+Velin is a premium offline Flutter document scanner for Android 12+ and iOS 17+.
+The repository contains the M0 foundation and an executable M1 single-page
+technical candidate. The complete MVP is NOT implemented. M1 is NOT accepted.
+
+Implemented:
+
+- Domain/application/presentation/infrastructure boundaries.
+- Immutable quadrilaterals, versioned recipes, page revisions, document ordering
+  and the 100-page domain invariant.
+- Internal packages/velin_native plugin with generated Pigeon contracts.
+  Channels carry paths and metadata, never full image buffers.
+- Android CameraX preview, manual capture, focus, torch and bounded analysis.
+- iOS AVFoundation source integration, not compiled or executed.
+- Shared C++/OpenCV detection, perspective correction, rotation, five presets,
+  controlled shadow correction and cancellation.
+- Single-page capture/import/crop/render UI, corner magnifier, accessible corner
+  actions, original comparison and full-resolution validation action.
+- Monochrome light/dark themes and Italian/English localization.
+- Immutable private source files with temporary-write/flush/rename handling.
+- Verified bootstrap scripts, architectural checks, reproducible generation,
+  native license notices and CI definitions.
+
+Not implemented:
+
+- Durable document metadata, library and reopening previous captures.
+- Complete multipage workflow, crash recovery and cache/retention policies.
+- PDF generation, preview, export and sharing workflow.
+- Persistent preferences, complete production accessibility and release setup.
+
+Originals currently remain in private storage but are not reindexed on restart.
+Do not describe this technical proof as a durable document library.
+
+## Toolchain
+
+- Flutter 3.47.8 / Dart 3.13.7; dependency baseline in pubspec.lock.
+- OpenCV 4.14.0, core/imgproc only.
+- CameraX 1.6.2.
+- JDK 17, Gradle 9.3.1, AGP 9.1.0.
+- Android SDK and Build Tools 36, NDK 28.2.13676358, CMake 3.22.1.
+- android.newDsl=false is an intentional verified Flutter compatibility setting.
+- Phone builds target arm64; x86_64 is reserved for emulators.
+
+The current local Flutter wrapper is /tmp/velin-flutter. It configures writable
+cache/config directories for the restricted environment. Verify it still exists
+before use: /tmp is temporary. Ignored native sources and SDKs are in .native/.
+Use the documented bootstrap scripts when recreating the environment.
+
+Latest profile APK: build/app/outputs/flutter-apk/app-profile.apk.
+This is a technical test artifact, not a production release.
+
+## Automatically verified
+
+- tool/check.sh passed: architectural boundaries, reproducible generated output,
+  formatting, zero analyzer issues, 25 Flutter unit/widget tests and C++ suite.
+- Native tests passed in release and with ASan/UBSan. Leak checks were not
+  disabled; only owned core/test targets are instrumented, not all of OpenCV.
+- Android arm64 debug/profile builds succeeded; final profile used JDK 17.
+- APK signature, single arm64 ABI, native notices, ELF and ZIP 16 KB alignment
+  were verified. This does not prove runtime behavior on a 16 KB device.
+- Merged release manifest has no INTERNET, microphone or broad media/storage
+  permission and disables backups. The profile manifest includes INTERNET for
+  Flutter's local profiling service.
+- Apple plist syntax was checked, but no Apple compilation occurred.
+
+integration_test/native_codec_test.dart exercises platform decode, orientation,
+native rendering and source immutability. It is written but has NOT run on a
+device. CI workflows are defined but have NOT been executed remotely.
+
+## Known failing quality gate: document detection
+
+SmartDoc Challenge 1 development evaluation uses 270 frames from 90 clips and
+18 physical document models. Frames are correlated, not independent documents.
+The dataset is CC BY 4.0; see fixtures/SMARTDOC.md for provenance and attribution.
+
+At image-plane IoU >= 0.90:
+
+- Initial luminance detector: 120/270.
+- Current RGB still-image detector: 162/270.
+- Current live luminance detector: 142/270.
+
+These results are insufficient. White-on-white, clutter and occlusions remain
+problematic. All UI proposals require explicit corner review. Geometry scores
+are not calibrated confidence values and must not unlock automatic acceptance.
+
+Do not lower thresholds or substitute synthetic results for photographic
+acceptance. Held-out physical models have not been used for tuning. The planned
+700-image independent corpus, negatives, receipts and detail/shadow references
+remain outstanding.
+
+Relevant files:
+
+- docs/quality-evidence/smartdoc-development-summary.json
+- fixtures/SMARTDOC.md
+- tool/prepare_smartdoc.py
+- tool/evaluate_smartdoc.py
+- benchmarks/detect_cli.cpp
+- packages/velin_native/native/src/engine.cpp
+
+## Hardware verification and blockers
+
+First intended device: user's Pixel 8a. Android version/build is not recorded.
+At the last ADB check no device was attached. No physical-device verification
+has been completed. Connect USB, enable debugging and authorize the computer.
+
+Run the native codec integration test, then verify camera capture, EXIF and
+viewport/overlay mapping, lifecycle interruptions, 100 consecutive captures,
+12/24 MP memory behavior and a 30-minute thermal session. Record measurements
+and actual input resolutions; do not promise unmeasured performance.
+
+Current environment is Linux without a Mac/iPhone. iOS source integration needs
+macOS compilation followed by simulator and physical iPhone validation. Android
+success does not establish iOS correctness.
+
+## Next milestones
+
+1. M1: improve detection on realistic development cases, add negatives and
+   preserve passing cases; freeze tuning before held-out evaluation.
+2. M1: validate camera and native pipeline on the Pixel 8a.
+3. Apple gate: run macOS build/CI and codec tests; fix findings and test iPhone.
+4. M2: Drift metadata, pending-operation journal, crash reconciliation,
+   original-relative paths and recoverable drafts. Acknowledge capture only
+   after durable metadata is committed.
+5. M3/M4: finish production crop/editor navigation, zoom, accessibility and
+   calibrated presets after the M1 quality gate.
+6. M5: durable library/multipage, reorder/delete/undo, bounded 100-page work,
+   gallery process-recreation recovery and storage/cache management.
+7. M6: streaming PDF, real preview, configurable quality/compression and native
+   save/share lifetime management with cancellation.
+8. M7: device matrix, signing/icons, licenses/privacy and publication gates.
+
+## Engineering constraints
+
+Follow AGENTS.md. Keep domain pure, widgets free of IO/platform calls and
+sources immutable. Bound work and allocations. Discard stale results using
+session/job/revision identities. Never reclaim a confirmed original as cache.
+Do not hand-edit generated files or change dependencies/contracts/thresholds as
+an incidental fix. Keep engineering documentation in English and localize UI.
+Do not introduce OCR, accounts, cloud, analytics, auto-capture or PDF editing.
+
+Behavior changes require appropriate tests and tool/check.sh; native changes
+also require native tests. Documentation-only handoff creation changes no
+application behavior. Completion reports must distinguish implemented,
+automatically verified, hardware-verified and blocked/unverified work.

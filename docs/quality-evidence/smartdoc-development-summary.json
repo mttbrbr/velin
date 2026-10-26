@@ -1,0 +1,178 @@
+{
+  "dataset": "SmartDoc 2015 Challenge 1 v2.0.0",
+  "license": "CC BY 4.0 (dataset author declaration)",
+  "source": "https://github.com/jchazalon/smartdoc15-ch1-dataset",
+  "attribution": "Jean-Christophe Burie et al., ICDAR2015 Competition on Smartphone Document Capture and OCR (SmartDoc), ICDAR 2015",
+  "archive_sha256": "3acb8be143fc86c507d90d298097cba762e91a3abf7e2d35ccd5303e13a79eae",
+  "selection": {
+    "split": "development",
+    "physical_models": 18,
+    "clips": 90,
+    "frames": 270,
+    "per_clip": "three quartile frames",
+    "out_of_frame_exclusions": 0
+  },
+  "scope": "Development only, correlated frames, image-plane IoU. Not official leaderboard scoring, held-out acceptance or phone measurements.",
+  "acceptance": "NOT ACCEPTED; substantial misses and wrong proposals remain. All proposals require explicit review.",
+  "reports": {
+    "initial_luminance": {
+      "date_utc": "2026-10-26T14:38:52.415981+00:00",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "pillow": "13.0.0"
+      },
+      "engine_cpp_sha256": "f644bbe7525a31a39cd24fa73d583417d7aff844e90af807f513194e0f507c3b",
+      "summary": {
+        "frames": 270,
+        "detected": 123,
+        "iou_ge_090": 120,
+        "iou_ge_085": 120,
+        "mean_iou": 0.4412748925925926
+      },
+      "by_background": {
+        "background01": {
+          "frames": 54,
+          "detected": 24,
+          "iou_ge_090": 23,
+          "iou_ge_085": 23,
+          "mean_iou": 0.4265025925925926
+        },
+        "background02": {
+          "frames": 54,
+          "detected": 45,
+          "iou_ge_090": 45,
+          "iou_ge_085": 45,
+          "mean_iou": 0.8159249074074074
+        },
+        "background03": {
+          "frames": 54,
+          "detected": 52,
+          "iou_ge_090": 52,
+          "iou_ge_085": 52,
+          "mean_iou": 0.9489831666666667
+        },
+        "background04": {
+          "frames": 54,
+          "detected": 2,
+          "iou_ge_090": 0,
+          "iou_ge_085": 0,
+          "mean_iou": 0.014963796296296296
+        },
+        "background05": {
+          "frames": 54,
+          "detected": 0,
+          "iou_ge_090": 0,
+          "iou_ge_085": 0,
+          "mean_iou": 0
+        }
+      }
+    },
+    "current_still_rgb": {
+      "date_utc": "2026-10-26T14:52:10.214100+00:00",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "pillow": "13.0.0"
+      },
+      "engine_cpp_sha256": "9b692c02962b03301035cf43f7bfc0ef7f1d783863f11b396c2021ccc2307202",
+      "summary": {
+        "frames": 270,
+        "detected": 221,
+        "iou_ge_090": 162,
+        "iou_ge_085": 166,
+        "mean_iou": 0.6487660814814815
+      },
+      "by_background": {
+        "background01": {
+          "frames": 54,
+          "detected": 54,
+          "iou_ge_090": 40,
+          "iou_ge_085": 41,
+          "mean_iou": 0.7970599444444444
+        },
+        "background02": {
+          "frames": 54,
+          "detected": 50,
+          "iou_ge_090": 48,
+          "iou_ge_085": 49,
+          "mean_iou": 0.8832523148148148
+        },
+        "background03": {
+          "frames": 54,
+          "detected": 54,
+          "iou_ge_090": 52,
+          "iou_ge_085": 52,
+          "mean_iou": 0.9425707592592593
+        },
+        "background04": {
+          "frames": 54,
+          "detected": 38,
+          "iou_ge_090": 22,
+          "iou_ge_085": 24,
+          "mean_iou": 0.5426214814814815
+        },
+        "background05": {
+          "frames": 54,
+          "detected": 25,
+          "iou_ge_090": 0,
+          "iou_ge_085": 0,
+          "mean_iou": 0.07832590740740741
+        }
+      }
+    },
+    "current_live_luminance": {
+      "date_utc": "2026-10-26T14:52:23.869406+00:00",
+      "host": {
+        "system": "Linux",
+        "machine": "x86_64",
+        "pillow": "13.0.0"
+      },
+      "engine_cpp_sha256": "9b692c02962b03301035cf43f7bfc0ef7f1d783863f11b396c2021ccc2307202",
+      "summary": {
+        "frames": 270,
+        "detected": 192,
+        "iou_ge_090": 142,
+        "iou_ge_085": 144,
+        "mean_iou": 0.5647803666666666
+      },
+      "by_background": {
+        "background01": {
+          "frames": 54,
+          "detected": 54,
+          "iou_ge_090": 39,
+          "iou_ge_085": 40,
+          "mean_iou": 0.7937196481481481
+        },
+        "background02": {
+          "frames": 54,
+          "detected": 48,
+          "iou_ge_090": 47,
+          "iou_ge_085": 48,
+          "mean_iou": 0.8644124444444444
+        },
+        "background03": {
+          "frames": 54,
+          "detected": 54,
+          "iou_ge_090": 53,
+          "iou_ge_085": 53,
+          "mean_iou": 0.9587428888888889
+        },
+        "background04": {
+          "frames": 54,
+          "detected": 13,
+          "iou_ge_090": 3,
+          "iou_ge_085": 3,
+          "mean_iou": 0.1330510925925926
+        },
+        "background05": {
+          "frames": 54,
+          "detected": 23,
+          "iou_ge_090": 0,
+          "iou_ge_085": 0,
+          "mean_iou": 0.07397575925925925
+        }
+      }
+    }
+  }
+}
