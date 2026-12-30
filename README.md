@@ -5,6 +5,10 @@ An offline document scanner for Android 12+ and iOS 17+, built with Flutter and 
 **Current delivery: multipage scan-to-PDF candidate. Not release-accepted.**
 Multipage capture/import, a recoverable draft, per-page editing and streaming PDF export with system save/share are implemented and automatically tested. The detector quality gate, physical-device validation and the Apple build are still pending. See [current evidence and remaining work](docs/status.md).
 
+<p align="center"><img src="docs/images/home.webp" width="260" alt="Velin home screen"></p>
+
+Only the source code is distributed: there is no prebuilt app.
+
 ## Development
 
 Use Flutter **3.47.8** (bundled Dart **3.13.7**). SDK downloads and native build products belong outside tracked source.
@@ -55,3 +59,7 @@ Do not treat a passing desktop unit test as evidence of camera quality or iOS co
 Flutter owns presentation and application coordination. The `velin_native` plugin owns camera sessions, platform codecs and OS services. C++/OpenCV owns detection, homography and filters. A single JSON draft stores metadata; images stay in private files. PDF generation runs in a background isolate and streams JPEGs from disk.
 
 See [architecture](docs/architecture.md), [quality gates](docs/quality.md) and [dependency policy](docs/dependencies.md).
+
+## License
+
+[MIT](LICENSE). Third-party code keeps its own licence: see [third_party](third_party/README.md).
